@@ -1,0 +1,61 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support Form - FollowUp Forge</title>
+  <style>
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #07111f; color: #eef4ff; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 18px; }
+    .panel { border: 1px solid rgba(255,255,255,0.1); background: rgba(14, 21, 38, 0.9); border-radius: 20px; padding: 28px; }
+    h1 { margin: 0 0 12px; }
+    p { color: #a3b1d2; line-height: 1.65; }
+    form { display: grid; gap: 12px; margin-top: 18px; }
+    input, textarea { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #eef4ff; }
+    textarea { min-height: 120px; resize: vertical; }
+    .btn { border: 0; border-radius: 999px; padding: 13px 18px; font-weight: 800; background: linear-gradient(135deg, #6be0d1, #7c9cff); color: #051019; cursor: pointer; }
+    .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .links a { color: #eef4ff; }
+    .summary { margin-top: 18px; color: #d4ffe9; white-space: pre-wrap; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="panel">
+      <h1>Optional support form</h1>
+      <p>Use this only if you need help, want setup support, or need access help. The product itself should already be usable after payment.</p>
+      <form id="supportForm">
+        <input name="business" placeholder="Business name" />
+        <input name="email" placeholder="Email address" />
+        <input name="need" placeholder="What do you need help with?" />
+        <textarea name="details" placeholder="Extra details"></textarea>
+        <button class="btn" type="submit">Email support summary</button>
+      </form>
+      <div class="summary" id="summary"></div>
+      <div class="links">
+        <a href="thank-you.html">Back to thank-you page</a>
+        <a href="sales.html">Back to sales page</a>
+        <a href="mailto:wengkit218@gmail.com">Email support directly</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('supportForm');
+    const summary = document.getElementById('summary');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const lines = [
+        'Support request',
+        `Business: ${data.get('business') || ''}`,
+        `Email: ${data.get('email') || ''}`,
+        `Need: ${data.get('need') || ''}`,
+        `Details: ${data.get('details') || ''}`
+      ];
+      const body = encodeURIComponent(lines.join('\n'));
+      window.location.href = `mailto:wengkit218@gmail.com?subject=FollowUp%20Forge%20support&body=${body}`;
+      summary.textContent = lines.join('\n');
+    });
+  </script>
+</body>
+</html>
