@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FollowUp Forge W logo">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a1730"/>
+      <stop offset="1" stop-color="#111f3d"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#62e7dc"/>
+      <stop offset="0.55" stop-color="#6fbcff"/>
+      <stop offset="1" stop-color="#7d7cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="22" fill="url(#glow)" opacity="0.92"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="900" fill="#ffffff" letter-spacing="-2">W</text>
+</svg>
