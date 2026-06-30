@@ -1,0 +1,9 @@
+﻿FollowUp Forge - How to Use
+
+1. Open the pack.
+2. Copy one template.
+3. Replace [Name].
+4. Send the message.
+5. Follow up again if needed.
+
+This pack is built to be simple and fast.
