@@ -3,52 +3,105 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FollowUp Forge Pack</title>
+  <title>FollowUp Pack - FollowUp Forge</title>
   <style>
-    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #07111f; color: #eef4ff; }
-    main { max-width: 880px; margin: 0 auto; padding: 40px 18px 60px; }
-    .panel { background: rgba(14, 21, 38, 0.92); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 28px; }
-    h1 { margin: 0 0 12px; font-size: 42px; line-height: 0.95; }
-    h2 { margin: 28px 0 10px; font-size: 22px; }
-    p, li { color: #a3b1d2; line-height: 1.7; }
-    ul { margin: 8px 0 0 20px; }
-    .box { margin-top: 12px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); white-space: pre-wrap; }
-    .btn { display: inline-flex; margin-top: 18px; padding: 13px 18px; border-radius: 999px; text-decoration: none; font-weight: 800; color: #051019; background: linear-gradient(135deg, #6be0d1, #7c9cff); }
-    .btn.secondary { background: rgba(255,255,255,0.05); color: #eef4ff; border: 1px solid rgba(255,255,255,0.1); margin-left: 10px; }
+    :root {
+      --bg: #07111f;
+      --bg2: #111c31;
+      --panel: rgba(14, 21, 38, 0.88);
+      --line: rgba(255, 255, 255, 0.10);
+      --text: #eef4ff;
+      --muted: #a3b1d2;
+      --accent: #6be0d1;
+      --accent2: #7c9cff;
+      --ok: #77e0a6;
+      --shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
+      --radius: 22px;
+      --max: 980px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(124, 156, 255, 0.25), transparent 28%),
+        radial-gradient(circle at 86% 18%, rgba(107, 224, 209, 0.14), transparent 26%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 28px 18px 40px; }
+    .panel { border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); backdrop-filter: blur(16px); border-radius: var(--radius); }
+    .hero { padding: 28px; margin-bottom: 16px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px; font-weight: 800; margin-bottom: 12px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 0.95; letter-spacing: -0.05em; margin-bottom: 12px; }
+    .lede { color: var(--muted); line-height: 1.7; max-width: 70ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 13px 18px; font-weight: 800; border: 1px solid var(--line); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #051019; border: 0; }
+    .btn-ghost { background: rgba(255,255,255,0.05); color: var(--text); }
+    .section { padding: 24px 28px; margin-bottom: 16px; }
+    .section h2 { font-size: 24px; margin-bottom: 10px; }
+    .section p.desc { color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); border-radius: 18px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p, li { color: var(--muted); line-height: 1.6; font-size: 14px; }
+    .badge { display: inline-flex; padding: 6px 10px; border-radius: 999px; background: rgba(119, 224, 166, 0.16); color: #d4ffe9; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    ul { margin: 10px 0 0 18px; padding: 0; }
+    .codebox { margin-top: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.18); color: #e8efff; white-space: pre-wrap; line-height: 1.7; font-size: 13px; }
+    .small { color: var(--muted); font-size: 13px; line-height: 1.65; margin-top: 12px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <main>
-    <section class="panel">
-      <h1>FollowUp Forge<br/>Pack</h1>
-      <p>Use this pack to reply faster, keep leads moving, and reduce missed follow-ups.</p>
+  <main class="wrap">
+    <section class="panel hero">
+      <div class="eyebrow">Instant access</div>
+      <h1>Your follow-up pack is ready.</h1>
+      <p class="lede">After payment, you see a confirmation page and then download the ZIP, PDF, or text version right away. It is designed to be simple: open the file, copy a message, send it, and keep leads moving without extra setup.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="FollowUp-Forge-Pack.zip">Download ZIP pack</a>
+        <a class="btn btn-ghost" href="FollowUp-Forge-Pack.pdf">Open PDF</a>
+        <a class="btn btn-ghost" href="FollowUp-Forge-Pack.md">Open text version</a>
+        <a class="btn btn-ghost" href="onboarding.html">Open optional support form</a>
+        <a class="btn btn-ghost" href="sales.html">Back to sales page</a>
+      </div>
+      <p class="small">If your browser opens the file instead of downloading it, long-press the button and choose save/download.</p>
+    </section>
 
-      <h2>What you get</h2>
+    <section class="panel section">
+      <h2>What is inside</h2>
+      <p class="desc">Use these as your first-reply, reminder, and close templates. They are short on purpose so they are easy to copy and send.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="badge">Template 1</div>
+          <h3>First reply</h3>
+          <div class="codebox">Hi [Name], thanks for reaching out. I saw your message and I can help. What is the best time for a quick chat?</div>
+        </div>
+        <div class="card">
+          <div class="badge">Template 2</div>
+          <h3>Follow-up reminder</h3>
+          <div class="codebox">Hi [Name], just checking in so your request does not get missed. If you still need help, reply here and I will take care of it.</div>
+        </div>
+        <div class="card">
+          <div class="badge">Template 3</div>
+          <h3>Close the deal</h3>
+          <div class="codebox">Hi [Name], I have a slot ready for you. If you want to move forward, reply YES and I will send the next step right away.</div>
+        </div>
+      </div>
+      <p class="small">The ZIP file contains the templates plus short usage notes so the buyer gets a real deliverable, not just a web page.</p>
+    </section>
+
+    <section class="panel section">
+      <h2>How customers feel after buying</h2>
+      <p class="desc">The best post-purchase page confirms that payment worked, then gives one clear next step. That is more reassuring than sending people to a dead end or a long list of options.</p>
       <ul>
-        <li>First reply template</li>
-        <li>Follow-up reminder template</li>
-        <li>Close-the-deal template</li>
-        <li>Short usage notes</li>
+        <li>They know the purchase went through.</li>
+        <li>They immediately see what they got.</li>
+        <li>They can download the file or request help without friction.</li>
       </ul>
-
-      <h2>How to use</h2>
-      <div class="box">1. Open the pack.\n2. Copy one template.\n3. Replace [Name].\n4. Send the message.\n5. Follow up again if needed.</div>
-
-      <h2>Templates</h2>
-      <h3>1) First reply</h3>
-      <div class="box">Hi [Name], thanks for reaching out. I saw your message and I can help. What is the best time for a quick chat?</div>
-
-      <h3>2) Follow-up reminder</h3>
-      <div class="box">Hi [Name], just checking in so your request does not get missed. If you still need help, reply here and I will take care of it.</div>
-
-      <h3>3) Close the deal</h3>
-      <div class="box">Hi [Name], I have a slot ready for you. If you want to move forward, reply YES and I will send the next step right away.</div>
-
-      <h2>Suggested use</h2>
-      <p>Keep messages short. Send within 24 hours for best response. Copy and paste as-is if needed.</p>
-
-      <a class="btn" href="FollowUp-Forge-Pack.zip">Download ZIP</a>
-      <a class="btn secondary" href="FollowUp-Forge-Pack.md">Download text version</a>
     </section>
   </main>
 </body>
